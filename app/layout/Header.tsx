@@ -3,12 +3,40 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import Drawer from "./Drawer";
 
+const NAV_ITEMS = [
+  { label: "About us", href: "/about-us", matchPaths: ["/about-us"] },
+  {
+    label: "Success Stories",
+    href: "/success-stories",
+    matchPaths: [
+      "/success-stories",
+      "/video-stories",
+      "/detailed-success-stories",
+    ],
+  },
+  {
+    label: "Membership Plans",
+    href: "/membership",
+    matchPaths: ["/membership"],
+  },
+];
+
 export default function Header() {
+  const pathname = usePathname();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
+  const isNavItemActive = (matchPaths: string[]) =>
+    Boolean(
+      pathname &&
+        matchPaths.some(
+          (path) => pathname === path || pathname.startsWith(`${path}/`)
+        )
+    );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -44,24 +72,23 @@ export default function Header() {
             className="hidden lg:flex items-center gap-6 xl:gap-10"
             aria-label="Main Navigation"
           >
-            <Link
-              href="/about-us"
-              className="text-[#171717] hover:text-[#540822] text-[16px] xl:text-[18px] font-normal transition-colors whitespace-nowrap"
-            >
-              About us
-            </Link>
-            <Link
-              href="/success-stories"
-              className="text-[#171717] hover:text-[#540822] text-[16px] xl:text-[18px] font-normal transition-colors whitespace-nowrap"
-            >
-              Success Stories
-            </Link>
-            <Link
-              href="/membership"
-              className="text-[#171717] hover:text-[#540822] text-[16px] xl:text-[18px] font-normal transition-colors whitespace-nowrap"
-            >
-              Membership Plans
-            </Link>
+            {NAV_ITEMS.map((item) => {
+              const isActive = isNavItemActive(item.matchPaths);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`text-[16px] xl:text-[18px] transition-colors whitespace-nowrap ${
+                    isActive
+                      ? "text-[#AB1F44] font-semibold"
+                      : "text-[#171717] hover:text-[#540822] font-normal"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Right Actions & Mobile/Tablet Menu */}
