@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F8F3F0;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-ibm-plex-sans);
+  --font-rancho: var(--font-rancho);
+  --font-cormorant: var(--font-cormorant-infant);
+  --font-cormorant-infant: var(--font-cormorant-infant);
+  --font-ibm-plex-sans: var(--font-ibm-plex-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-ibm-plex-sans), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+.service-card:hover {
+  background: linear-gradient(
+    157.31deg,
+    rgba(255, 194, 198, 0.1) 38.46%,
+    rgba(255, 194, 198, 0.5) 100%
+  );
+}
+
+.hero-bullet {
+  width: 10px;
+  height: 10px;
+  display: block;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: width 300ms ease, background-color 300ms ease;
+}
+
+.hero-bullet-active {
+  width: 32px;
+  background: #ffffff;
+}
